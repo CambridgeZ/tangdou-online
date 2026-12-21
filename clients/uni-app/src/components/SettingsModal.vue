@@ -235,6 +235,10 @@ function openLegal() {
 }
 
 .server-input {
+  width: 100%;
+  height: 42px;
+  min-height: 42px;
+  line-height: 22px;
   background: #ffffff;
   border: 2px solid #3c2618;
   border-radius: 10px;

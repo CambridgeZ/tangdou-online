@@ -155,6 +155,10 @@ function submitTakeover() {
 
 .claim-input {
   flex: 1;
+  min-width: 0;
+  height: 40px;
+  min-height: 40px;
+  line-height: 22px;
   background: #ffffff;
   border: 2px solid #3c2618;
   border-radius: 10px;

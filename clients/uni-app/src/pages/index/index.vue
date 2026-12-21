@@ -1637,10 +1637,14 @@ function phaseText(p: string): string {
 }
 
 .text-input {
+  width: 100%;
+  height: 44px;
+  min-height: 44px;
+  line-height: 24px;
   background: #ffffff;
   border: 2.5px solid #3c2618;
   border-radius: 12px;
-  padding: 9px 12px;
+  padding: 8px 12px;
   font-size: 15px;
   font-weight: 700;
   color: #3c2618;
@@ -1690,6 +1694,8 @@ function phaseText(p: string): string {
 
 .room-input {
   flex: 1;
+  min-width: 0;
+  width: auto;
   letter-spacing: 1px;
   text-transform: uppercase;
 }
