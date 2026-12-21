@@ -129,7 +129,9 @@ Source SHA-256: 38f4c5f927f746b3dfa4c3a5d7edf0b7a3e828e27438418fa54f9e1565289412
         loading.hidden = false;
         status.textContent = '启动失败，请重试';
         progress.hidden = true;
-        notice.hidden = true;
+        const errMsg = error && (error.message || String(error));
+        notice.textContent = errMsg ? `原因：${errMsg}` : '';
+        notice.hidden = !errMsg;
         retry.hidden = false;
       };
       window.addEventListener('error', onWindowError);
@@ -158,6 +160,24 @@ Source SHA-256: 38f4c5f927f746b3dfa4c3a5d7edf0b7a3e828e27438418fa54f9e1565289412
         if (failed) return;
         try {
           lastProgressAt = performance.now();
+          if (!window.isSecureContext) {
+            const AC = window.AudioContext || window.webkitAudioContext;
+            if (AC && AC.prototype && !('audioWorklet' in AC.prototype)) {
+              Object.defineProperty(AC.prototype, 'audioWorklet', {
+                configurable: true,
+                get() {
+                  return { addModule: () => Promise.resolve() };
+                },
+              });
+            }
+            if (typeof window.AudioWorkletNode === 'undefined') {
+              window.AudioWorkletNode = function AudioWorkletNodeShim(ctx) {
+                const node = ctx && typeof ctx.createGain === 'function' ? ctx.createGain() : {};
+                node.port = { postMessage() {}, start() {}, close() {}, addEventListener() {}, removeEventListener() {}, onmessage: null };
+                return node;
+              };
+            }
+          }
           const rawMissing = Engine.getMissingFeatures({ threads });
           const missing = threads
             ? rawMissing
