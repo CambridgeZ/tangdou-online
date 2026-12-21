@@ -1,0 +1,1186 @@
+{
+  "assets": {
+    "assets/audio/bgm_candy_table.mp3": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "autoload/audio_director.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:f6dfb34b06230654d8f47eff2f1cfd78850fe2ae8cc0209dd99c7ee7fcdc0c85",
+      "shipped": true,
+      "size": 192828,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "autoload/audio_director.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/audio/sfx_bean_pop.mp3": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "autoload/audio_director.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:96cbcdb3aff6ae635458f5e708a1227d80998ebcb0f49b06e32014d11b8439fb",
+      "shipped": true,
+      "size": 2552,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "autoload/audio_director.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/audio/sfx_cancel.mp3": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "autoload/audio_director.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:41da8a43a62532d8f9e88aedd643b371b38f39cd6c28a41ae1bd6e032736d565",
+      "shipped": true,
+      "size": 3179,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "autoload/audio_director.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/audio/sfx_defeat.mp3": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "autoload/audio_director.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:e372554538dad88a0c722b2dd1640c90101447df1f5fc029e32036e00a6aa5f9",
+      "shipped": true,
+      "size": 28883,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "autoload/audio_director.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/audio/sfx_kick_burst.mp3": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "autoload/audio_director.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:ca0f69e3a360833b189a324b11dc5476345b526b2ff202b588cf56842de71e76",
+      "shipped": true,
+      "size": 5060,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "autoload/audio_director.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/audio/sfx_lock_confirm.mp3": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "autoload/audio_director.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:96fe82693c0d884d0ea134a48c91a5101f26c10a75c44d406b1ff3549f2329e3",
+      "shipped": true,
+      "size": 5060,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "autoload/audio_director.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/audio/sfx_mystery_launch.mp3": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "autoload/audio_director.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:1803810e82ef526cfd1fdce7662ded267ab7482a7c08e8dae59431e0a959a117",
+      "shipped": true,
+      "size": 5060,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "autoload/audio_director.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/audio/sfx_rps_reveal.mp3": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "autoload/audio_director.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:e735570828b71faad670051e800875af3cd0b8cf0e90f06d21cc9035f4d1108a",
+      "shipped": true,
+      "size": 6000,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "autoload/audio_director.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/audio/sfx_victory.mp3": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "autoload/audio_director.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:a4371fcc2074b9a335a1fadc9c9706ed43abc4a2917dfdf2b8a71f99c1119e0f",
+      "shipped": true,
+      "size": 30555,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "autoload/audio_director.gd"
+      ],
+      "used": true,
+      "usedBy": [],
+      "versions": {
+        "sha256:e4c44554005aaed6ffe777b28da0d3647d57f4e9303840f584cd6de6705f6250": {
+          "generator": {},
+          "inputs": [],
+          "license": {},
+          "origin": "unknown",
+          "regions": [],
+          "sha256": "sha256:e4c44554005aaed6ffe777b28da0d3647d57f4e9303840f584cd6de6705f6250",
+          "size": 12270,
+          "source": {},
+          "transformations": [],
+          "usedBy": []
+        }
+      }
+    },
+    "assets/beans/bean_blue.png": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "scripts/game/candy_theme.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:8cdd2bddf20ca30fa60879290e684ce66349971b9ee7a2be12602931468fc24f",
+      "shipped": true,
+      "size": 42172,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "scripts/game/candy_theme.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/beans/bean_brown.png": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "scripts/game/candy_theme.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:4077b3715e23551b5591558bd79500067189d75638e6fff8d4e25a7f9c174e6a",
+      "shipped": true,
+      "size": 46733,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "scripts/game/candy_theme.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/beans/bean_green.png": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "scripts/game/candy_theme.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:53276baefbeba5adf81243c7e76188155a1a6f72822547271e2da7e622bd72f6",
+      "shipped": true,
+      "size": 44213,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "scripts/game/candy_theme.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/beans/bean_mystery.png": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "scripts/game/candy_theme.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:921fdf3c7034a729ac7b4201ffaf0232f99bae503bdd49cfff8bb0d34303bc7a",
+      "shipped": true,
+      "size": 40013,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "scripts/game/candy_theme.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/beans/bean_red.png": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "scripts/game/candy_theme.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:bba700f47d9cf332b4b9d3832e71ceed09926b09c4d70b47d5d23e91e3e42532",
+      "shipped": true,
+      "size": 38442,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "scripts/game/candy_theme.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/beans/bean_yellow.png": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "scripts/game/candy_theme.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:bea97e9de64554f96ea2b7b1bbafd0a9b1b621742d161774650b002eb18abe89",
+      "shipped": true,
+      "size": 41465,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "scripts/game/candy_theme.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/rps/rps_paper.png": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "scripts/game/candy_theme.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:04d3ad812382cf25def2c07e2a5c901c9dd5ab9db76f94f2ce6dce8f26935c8f",
+      "shipped": true,
+      "size": 54715,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "scripts/game/candy_theme.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/rps/rps_rock.png": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "scripts/game/candy_theme.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:52ec0a92d0b83798bb08f40c686a54c96be0039afe43a6906c0c4c07e63c446f",
+      "shipped": true,
+      "size": 47610,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "scripts/game/candy_theme.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/rps/rps_scissors.png": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "scripts/game/candy_theme.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:c518c826873d35ee6c3c897b1cfdc84b197607e121108a00d5ff55f29d41c336",
+      "shipped": true,
+      "size": 47420,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "scripts/game/candy_theme.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/share/favicon.png": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "game-sharing.json",
+        "project.godot",
+        "scripts/game/candy_theme.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:4fdb968ed17241b2cc27472ae16d2012f5f1f93a03ee2005501fa68b6bac573d",
+      "shipped": true,
+      "size": 86762,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "game-sharing.json",
+        "project.godot",
+        "scripts/game/candy_theme.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/share/og.png": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "game-sharing.json"
+      ],
+      "regions": [],
+      "sha256": "sha256:9557132f67f3508a4fcdd40829d3c29b4aea6a8930dba4babfce91d13070d620",
+      "shipped": true,
+      "size": 1058516,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "game-sharing.json"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/template/fonts/ManusCC0-Bold.ttf": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {
+        "id": "CC0-1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "origin": "template",
+      "referenceEvidence": [
+        "assets/template/fonts/display/pong_caption.tres",
+        "assets/template/fonts/display/pong_code.tres",
+        "assets/template/fonts/display/pong_score.tres",
+        "assets/template/fonts/ui_bold.tres"
+      ],
+      "regions": [],
+      "sha256": "sha256:099f6d50114f83533f689ddc37028fcff2bd2a2c4871a332488c1a433f440804",
+      "shipped": true,
+      "size": 26820,
+      "source": {
+        "name": "ManusCC0-Bold.ttf"
+      },
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "assets/template/fonts/display/pong_caption.tres",
+        "assets/template/fonts/display/pong_code.tres",
+        "assets/template/fonts/display/pong_score.tres",
+        "assets/template/fonts/ui_bold.tres"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/template/fonts/ManusCC0-Medium.ttf": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {
+        "id": "CC0-1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "origin": "template",
+      "referenceEvidence": [
+        "assets/template/fonts/ui_medium.tres"
+      ],
+      "regions": [],
+      "sha256": "sha256:f28a0f3aee8f427798bf972504d5640d5d28b8692a73102ac39556fa7ffb1ee2",
+      "shipped": true,
+      "size": 26912,
+      "source": {
+        "name": "ManusCC0-Medium.ttf"
+      },
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "assets/template/fonts/ui_medium.tres"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/template/fonts/ManusCC0-Regular.ttf": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {
+        "id": "CC0-1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "origin": "template",
+      "referenceEvidence": [
+        "assets/template/fonts/ui_regular.tres"
+      ],
+      "regions": [],
+      "sha256": "sha256:b5124032e8e51434e05a51c327a9a614ac96b85ecf9b6cdcfc58834a9ae1347d",
+      "shipped": true,
+      "size": 26872,
+      "source": {
+        "name": "ManusCC0-Regular.ttf"
+      },
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "assets/template/fonts/ui_regular.tres"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/template/fonts/NotoSansSC-VF.subset.woff2": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {
+        "id": "OFL-1.1",
+        "url": "https://openfontlicense.org/open-font-license-official-text/"
+      },
+      "origin": "template",
+      "referenceEvidence": [
+        "assets/template/fonts/display/pong_title.tres",
+        "assets/template/fonts/display/pong_title_tracked.tres",
+        "assets/template/fonts/noto_sans_sc_bold.tres",
+        "assets/template/fonts/noto_sans_sc_medium.tres",
+        "assets/template/fonts/noto_sans_sc_regular.tres"
+      ],
+      "regions": [],
+      "sha256": "sha256:38f4c5f927f746b3dfa4c3a5d7edf0b7a3e828e27438418fa54f9e1565289412",
+      "shipped": true,
+      "size": 1869368,
+      "source": {
+        "name": "NotoSansSC-VF.subset.woff2"
+      },
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "assets/template/fonts/display/pong_title.tres",
+        "assets/template/fonts/display/pong_title_tracked.tres",
+        "assets/template/fonts/noto_sans_sc_bold.tres",
+        "assets/template/fonts/noto_sans_sc_medium.tres",
+        "assets/template/fonts/noto_sans_sc_regular.tres"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "assets/ui/table_bg.png": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [
+        "scripts/game/candy_theme.gd"
+      ],
+      "regions": [],
+      "sha256": "sha256:c39d24963ce53c87ce464a34ab758f29b12c744766ac12fdd5ad07ae8a2f9f82",
+      "shipped": true,
+      "size": 889646,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [
+        "scripts/game/candy_theme.gd"
+      ],
+      "used": true,
+      "usedBy": []
+    },
+    "clients/uni-app/src/static/audio/bgm_candy_table.mp3": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [],
+      "regions": [],
+      "sha256": "sha256:f6dfb34b06230654d8f47eff2f1cfd78850fe2ae8cc0209dd99c7ee7fcdc0c85",
+      "shipped": false,
+      "size": 192828,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [],
+      "used": false,
+      "usedBy": []
+    },
+    "clients/uni-app/src/static/audio/sfx_bean_pop.mp3": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [],
+      "regions": [],
+      "sha256": "sha256:96cbcdb3aff6ae635458f5e708a1227d80998ebcb0f49b06e32014d11b8439fb",
+      "shipped": false,
+      "size": 2552,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [],
+      "used": false,
+      "usedBy": []
+    },
+    "clients/uni-app/src/static/audio/sfx_cancel.mp3": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [],
+      "regions": [],
+      "sha256": "sha256:41da8a43a62532d8f9e88aedd643b371b38f39cd6c28a41ae1bd6e032736d565",
+      "shipped": false,
+      "size": 3179,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [],
+      "used": false,
+      "usedBy": []
+    },
+    "clients/uni-app/src/static/audio/sfx_defeat.mp3": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [],
+      "regions": [],
+      "sha256": "sha256:e372554538dad88a0c722b2dd1640c90101447df1f5fc029e32036e00a6aa5f9",
+      "shipped": false,
+      "size": 28883,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [],
+      "used": false,
+      "usedBy": []
+    },
+    "clients/uni-app/src/static/audio/sfx_kick_burst.mp3": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [],
+      "regions": [],
+      "sha256": "sha256:ca0f69e3a360833b189a324b11dc5476345b526b2ff202b588cf56842de71e76",
+      "shipped": false,
+      "size": 5060,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [],
+      "used": false,
+      "usedBy": []
+    },
+    "clients/uni-app/src/static/audio/sfx_lock_confirm.mp3": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [],
+      "regions": [],
+      "sha256": "sha256:96fe82693c0d884d0ea134a48c91a5101f26c10a75c44d406b1ff3549f2329e3",
+      "shipped": false,
+      "size": 5060,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [],
+      "used": false,
+      "usedBy": []
+    },
+    "clients/uni-app/src/static/audio/sfx_mystery_launch.mp3": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [],
+      "regions": [],
+      "sha256": "sha256:1803810e82ef526cfd1fdce7662ded267ab7482a7c08e8dae59431e0a959a117",
+      "shipped": false,
+      "size": 5060,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [],
+      "used": false,
+      "usedBy": []
+    },
+    "clients/uni-app/src/static/audio/sfx_rps_reveal.mp3": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [],
+      "regions": [],
+      "sha256": "sha256:e735570828b71faad670051e800875af3cd0b8cf0e90f06d21cc9035f4d1108a",
+      "shipped": false,
+      "size": 6000,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [],
+      "used": false,
+      "usedBy": []
+    },
+    "clients/uni-app/src/static/audio/sfx_victory.mp3": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [],
+      "regions": [],
+      "sha256": "sha256:a4371fcc2074b9a335a1fadc9c9706ed43abc4a2917dfdf2b8a71f99c1119e0f",
+      "shipped": false,
+      "size": 30555,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [],
+      "used": false,
+      "usedBy": []
+    },
+    "clients/uni-app/src/static/beans/bean_blue.png": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [],
+      "regions": [],
+      "sha256": "sha256:8cdd2bddf20ca30fa60879290e684ce66349971b9ee7a2be12602931468fc24f",
+      "shipped": false,
+      "size": 42172,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [],
+      "used": false,
+      "usedBy": []
+    },
+    "clients/uni-app/src/static/beans/bean_brown.png": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [],
+      "regions": [],
+      "sha256": "sha256:4077b3715e23551b5591558bd79500067189d75638e6fff8d4e25a7f9c174e6a",
+      "shipped": false,
+      "size": 46733,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [],
+      "used": false,
+      "usedBy": []
+    },
+    "clients/uni-app/src/static/beans/bean_green.png": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [],
+      "regions": [],
+      "sha256": "sha256:53276baefbeba5adf81243c7e76188155a1a6f72822547271e2da7e622bd72f6",
+      "shipped": false,
+      "size": 44213,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [],
+      "used": false,
+      "usedBy": []
+    },
+    "clients/uni-app/src/static/beans/bean_mystery.png": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [],
+      "regions": [],
+      "sha256": "sha256:921fdf3c7034a729ac7b4201ffaf0232f99bae503bdd49cfff8bb0d34303bc7a",
+      "shipped": false,
+      "size": 40013,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [],
+      "used": false,
+      "usedBy": []
+    },
+    "clients/uni-app/src/static/beans/bean_red.png": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [],
+      "regions": [],
+      "sha256": "sha256:bba700f47d9cf332b4b9d3832e71ceed09926b09c4d70b47d5d23e91e3e42532",
+      "shipped": false,
+      "size": 38442,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [],
+      "used": false,
+      "usedBy": []
+    },
+    "clients/uni-app/src/static/beans/bean_yellow.png": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [],
+      "regions": [],
+      "sha256": "sha256:bea97e9de64554f96ea2b7b1bbafd0a9b1b621742d161774650b002eb18abe89",
+      "shipped": false,
+      "size": 41465,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [],
+      "used": false,
+      "usedBy": []
+    },
+    "clients/uni-app/src/static/rps/rps_paper.png": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [],
+      "regions": [],
+      "sha256": "sha256:04d3ad812382cf25def2c07e2a5c901c9dd5ab9db76f94f2ce6dce8f26935c8f",
+      "shipped": false,
+      "size": 54715,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [],
+      "used": false,
+      "usedBy": []
+    },
+    "clients/uni-app/src/static/rps/rps_rock.png": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [],
+      "regions": [],
+      "sha256": "sha256:52ec0a92d0b83798bb08f40c686a54c96be0039afe43a6906c0c4c07e63c446f",
+      "shipped": false,
+      "size": 47610,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [],
+      "used": false,
+      "usedBy": []
+    },
+    "clients/uni-app/src/static/rps/rps_scissors.png": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [],
+      "regions": [],
+      "sha256": "sha256:c518c826873d35ee6c3c897b1cfdc84b197607e121108a00d5ff55f29d41c336",
+      "shipped": false,
+      "size": 47420,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [],
+      "used": false,
+      "usedBy": []
+    },
+    "clients/uni-app/src/static/ui/logo.png": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [],
+      "regions": [],
+      "sha256": "sha256:d531829ce01dc2c903f33fdb50efb0478527286d3dd598092f39291832c287d0",
+      "shipped": false,
+      "size": 28382,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [],
+      "used": false,
+      "usedBy": []
+    },
+    "clients/uni-app/src/static/ui/table_bg.jpg": {
+      "declaredUseEvidence": [],
+      "generator": {},
+      "inputs": [],
+      "license": {},
+      "origin": "unknown",
+      "referenceEvidence": [],
+      "regions": [],
+      "sha256": "sha256:26c56c33b0295fff584d93193f0c96d816237319bacd63198f917deed2107e59",
+      "shipped": false,
+      "size": 77921,
+      "source": {},
+      "status": "present",
+      "transformations": [],
+      "useEvidence": [],
+      "used": false,
+      "usedBy": []
+    }
+  },
+  "discoveries": {},
+  "downloads": {},
+  "export": {
+    "coverage": "verified",
+    "hostMedia": [
+      {
+        "contentMatches": [],
+        "path": "index.png",
+        "sha256": "sha256:3cb4495c0b98dfbe4b663cbf2b6836473572339beb66d902367893162a70be0e",
+        "size": 21443,
+        "sourcePaths": []
+      },
+      {
+        "contentMatches": [],
+        "path": "manus-glyph-pack/NotoEmoji.woff2",
+        "sha256": "sha256:0b1e7113d1b3b3d66165403aa79f5846364f5f8aaa6b2bf2a28347ff746b601e",
+        "size": 451832,
+        "sourcePaths": []
+      },
+      {
+        "contentMatches": [],
+        "path": "manus-glyph-pack/NotoSansSC-Supplement.woff2",
+        "sha256": "sha256:11be9907d82fb201608b0a6d1a979a57db81a8abb1fdaf16b6e569c60154c9f2",
+        "size": 2404352,
+        "sourcePaths": []
+      }
+    ],
+    "pckSha256": "sha256:89dbdf973962c709bdeaf8c4ad559f7309966a9bf65d4e20349d1da45cf2b719",
+    "profile": "preview",
+    "sourceFingerprint": "sha256:5cf0b6c23a6730e0b88db5a38546639178acb0157048352b00000ea069552559"
+  },
+  "procedures": {},
+  "summary": {
+    "ancestry": {
+      "ai": {
+        "retained": 0,
+        "shipped": 0,
+        "used": 0
+      },
+      "catalog": {
+        "retained": 0,
+        "shipped": 0,
+        "used": 0
+      },
+      "procedural": {
+        "retained": 0,
+        "shipped": 0,
+        "used": 0
+      }
+    },
+    "derivatives": {
+      "retained": 0,
+      "shipped": 0,
+      "used": 0
+    },
+    "exportedHostMedia": {
+      "paths": 3,
+      "uniqueHashes": 3,
+      "unmatchedSourcePaths": 3
+    },
+    "files": {
+      "downloaded": 0,
+      "retained": 45,
+      "shipped": 25,
+      "used": 25
+    },
+    "origins": {
+      "ai": {
+        "retained": 0,
+        "shipped": 0,
+        "used": 0
+      },
+      "catalog": {
+        "retained": 0,
+        "shipped": 0,
+        "used": 0
+      },
+      "derivative": {
+        "retained": 0,
+        "shipped": 0,
+        "used": 0
+      },
+      "external": {
+        "retained": 0,
+        "shipped": 0,
+        "used": 0
+      },
+      "procedural": {
+        "retained": 0,
+        "shipped": 0,
+        "used": 0
+      },
+      "template": {
+        "retained": 4,
+        "shipped": 4,
+        "used": 4
+      },
+      "unknown": {
+        "retained": 41,
+        "shipped": 21,
+        "used": 21
+      }
+    },
+    "packs": {
+      "discovered": 0,
+      "downloaded": 0,
+      "shipped": 0,
+      "used": 0
+    },
+    "proceduralSystems": {
+      "retained": 0,
+      "used": 0
+    },
+    "spriteRegions": {
+      "retained": 0,
+      "shipped": 0,
+      "used": 0
+    },
+    "visualCoverage": {
+      "approvedRevision": 3,
+      "blueprintId": "gbp_581e8fcd7efb73cb16529d8e",
+      "committedRoles": 5,
+      "expectedDigest": "1556ddc2ea5fa92375dd6b73e096bdf6ea62f53280fc2645dd75aa45f17b5343",
+      "fulfilledRoles": 0,
+      "roles": [
+        {
+          "id": "five-color-candy-beans",
+          "reasons": [
+            "unresolved"
+          ],
+          "status": "unresolved"
+        },
+        {
+          "id": "rock-paper-scissors",
+          "reasons": [
+            "unresolved"
+          ],
+          "status": "unresolved"
+        },
+        {
+          "id": "secret-color-selection",
+          "reasons": [
+            "unresolved"
+          ],
+          "status": "unresolved"
+        },
+        {
+          "id": "kick-and-shift-feedback",
+          "reasons": [
+            "unresolved"
+          ],
+          "status": "unresolved"
+        },
+        {
+          "id": "final-reveal-replay",
+          "reasons": [
+            "unresolved"
+          ],
+          "status": "unresolved"
+        }
+      ],
+      "search": {
+        "checkedPages": 0,
+        "outcomes": 0,
+        "overflowEvents": 0,
+        "requests": 0
+      },
+      "selectedButUnusedAssets": [],
+      "staleRenderedEvidence": [],
+      "status": "incomplete",
+      "unexplainedFallbacks": [],
+      "unresolvedRoles": [
+        "five-color-candy-beans",
+        "rock-paper-scissors",
+        "secret-color-selection",
+        "kick-and-shift-feedback",
+        "final-reveal-replay"
+      ],
+      "visualQuality": "requires_agent_review"
+    }
+  },
+  "version": 1,
+  "visualCoverage": {
+    "attempts": {},
+    "expected": {
+      "approvedRevision": 3,
+      "blueprintId": "gbp_581e8fcd7efb73cb16529d8e",
+      "digest": "1556ddc2ea5fa92375dd6b73e096bdf6ea62f53280fc2645dd75aa45f17b5343",
+      "roles": [
+        {
+          "description": "覆盖你在布阵、补位、终局揭晓与轨迹复盘中使用的红、绿、蓝、黄、褐五类糖豆；每类除高对比颜色外，还以不同可爱表情或图案区分，并包含拖拽、交换、锁定、被踢走和前移补位的清晰动画状态。",
+          "id": "five-color-candy-beans",
+          "label": "五色糖豆棋子"
+        },
+        {
+          "description": "覆盖你决定先手时的石头、剪刀、布三种清晰手势，以及暗选、双方锁定、揭晓、平局重赛和胜负判定的动画状态。",
+          "id": "rock-paper-scissors",
+          "label": "石头剪刀布出拳图形"
+        },
+        {
+          "description": "覆盖你轮流暗选五种颜色时的选择物、保密遮罩、锁定确认、等待对手和出招完成反馈；只表达操作状态，不提前暴露攻击结果、对手剩余数量或队列结构。",
+          "id": "secret-color-selection",
+          "label": "暗选颜色与锁色反馈"
+        },
+        {
+          "description": "覆盖终局前保持神秘感的抽象出招反馈，以及终局复盘中真实显示糖豆被踢走、轨迹串联和后续糖豆依次前移补位的清晰二维动画。",
+          "id": "kick-and-shift-feedback",
+          "label": "踢豆与补位动效"
+        },
+        {
+          "description": "覆盖你获胜瞬间展示双方完整初始队列、逐回合选色、实际踢豆路径和核心战绩统计所需的时间线、路径标记与胜负强调视觉。",
+          "id": "final-reveal-replay",
+          "label": "终局揭晓与轨迹复盘图形"
+        }
+      ]
+    },
+    "overflowEvents": 0,
+    "resolutions": {},
+    "version": 1
+  }
+}

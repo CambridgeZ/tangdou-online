@@ -1,0 +1,28 @@
+{
+  "pages": [
+    {
+      "path": "pages/index/index",
+      "style": {
+        "navigationBarTitleText": "移糖豆大作战",
+        "navigationStyle": "custom",
+        "backgroundColor": "#fff3e0",
+        "disableScroll": false
+      }
+    },
+    {
+      "path": "pages/legal/index",
+      "style": {
+        "navigationBarTitleText": "用户协议与隐私保护指引",
+        "navigationBarBackgroundColor": "#fff3e0",
+        "navigationBarTextStyle": "black",
+        "backgroundColor": "#fffdf8"
+      }
+    }
+  ],
+  "globalStyle": {
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "移糖豆大作战",
+    "navigationBarBackgroundColor": "#fff3e0",
+    "backgroundColor": "#fff3e0"
+  }
+}

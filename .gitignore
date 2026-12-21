@@ -1,0 +1,17 @@
+.DS_Store
+*.tmp
+.godot/
+dist/
+clients/uni-app/dist/
+node_modules/
+.manus/
+.manus-logs/
+.manus-webdev/
+.manus-*.json
+manus-webdev.json
+captures/
+test-output/
+server/data/
+.env
+.env.local
+.env.production.local

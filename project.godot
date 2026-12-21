@@ -1,0 +1,46 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[application]
+
+config/name="移糖豆大作战"
+config/description="双人实时联机 2D 卡通策略桌游：秘密排布 25 颗五色糖豆，石头剪刀布定先手，轮流盲选踢豆补位，终局全景揭晓。"
+config/version="1.0.0"
+run/main_scene="res://scenes/main.tscn"
+config/features=PackedStringArray("4.7", "GL Compatibility")
+boot_splash/show_image=false
+boot_splash/bg_color=Color(1, 0.969, 0.922, 1)
+config/icon="res://assets/share/favicon.png"
+
+[autoload]
+
+TuningBridge="*res://scripts/manus/preview/tuning_adapter.gd"
+ManusFontTheme="*res://autoload/manus_font_theme.gd"
+SaveStore="*res://autoload/save_store.gd"
+I18n="*res://autoload/i18n.gd"
+TuningStore="*res://autoload/tuning_store.gd"
+AudioDirector="*res://autoload/audio_director.gd"
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/size/window_width_override=1280
+window/size/window_height_override=720
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+
+[editor]
+import/use_multiple_threads=false

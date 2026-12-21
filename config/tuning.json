@@ -1,0 +1,146 @@
+{
+  "version": 4,
+  "settings": [
+    {
+      "id": "ui.reduced_motion",
+      "category": "UI",
+      "type": "boolean",
+      "default": false,
+      "unit_key": "unit.none",
+      "apply_mode": "LIVE",
+      "integrity": "COSMETIC",
+      "label_key": "tweak.reduced_motion.label",
+      "description_key": "tweak.reduced_motion.desc",
+      "tags": [
+        "motion",
+        "accessibility"
+      ]
+    },
+    {
+      "id": "audio.master.volume_db",
+      "category": "Audio",
+      "type": "number",
+      "default": 0,
+      "min": -30,
+      "max": 0,
+      "step": 1,
+      "decimals": 0,
+      "unit_key": "unit.db",
+      "apply_mode": "LIVE",
+      "integrity": "COSMETIC",
+      "label_key": "tweak.master_vol.label",
+      "description_key": "tweak.master_vol.desc",
+      "tags": [
+        "audio",
+        "master"
+      ]
+    },
+    {
+      "id": "audio.master.muted",
+      "category": "Audio",
+      "type": "boolean",
+      "default": false,
+      "unit_key": "unit.none",
+      "apply_mode": "LIVE",
+      "integrity": "COSMETIC",
+      "label_key": "tweak.mute.label",
+      "description_key": "tweak.mute.desc",
+      "tags": [
+        "audio",
+        "mute"
+      ]
+    },
+    {
+      "id": "audio.music.muted",
+      "category": "Audio",
+      "type": "boolean",
+      "default": false,
+      "unit_key": "unit.none",
+      "apply_mode": "LIVE",
+      "integrity": "COSMETIC",
+      "label_key": "tweak.music_mute.label",
+      "description_key": "tweak.music_mute.desc",
+      "tags": [
+        "audio",
+        "music",
+        "mute"
+      ]
+    },
+    {
+      "id": "audio.music.volume_db",
+      "category": "Audio",
+      "type": "number",
+      "default": -14,
+      "min": -40,
+      "max": 0,
+      "step": 1,
+      "decimals": 0,
+      "unit_key": "unit.db",
+      "apply_mode": "LIVE",
+      "integrity": "COSMETIC",
+      "label_key": "tweak.music_vol.label",
+      "description_key": "tweak.music_vol.desc",
+      "tags": [
+        "audio",
+        "music"
+      ]
+    },
+    {
+      "id": "audio.sfx.volume_db",
+      "category": "Audio",
+      "type": "number",
+      "default": -6,
+      "min": -40,
+      "max": 0,
+      "step": 1,
+      "decimals": 0,
+      "unit_key": "unit.db",
+      "apply_mode": "LIVE",
+      "integrity": "COSMETIC",
+      "label_key": "tweak.sfx_vol.label",
+      "description_key": "tweak.sfx_vol.desc",
+      "tags": [
+        "audio",
+        "effects"
+      ]
+    },
+    {
+      "id": "audio.ui.volume_db",
+      "category": "Audio",
+      "type": "number",
+      "default": -8,
+      "min": -40,
+      "max": 0,
+      "step": 1,
+      "decimals": 0,
+      "unit_key": "unit.db",
+      "apply_mode": "LIVE",
+      "integrity": "COSMETIC",
+      "label_key": "tweak.ui_vol.label",
+      "description_key": "tweak.ui_vol.desc",
+      "tags": [
+        "audio",
+        "ui"
+      ]
+    },
+    {
+      "id": "presentation.replay_speed",
+      "category": "UI",
+      "type": "number",
+      "default": 1.0,
+      "min": 0.5,
+      "max": 2.5,
+      "step": 0.25,
+      "decimals": 2,
+      "unit_key": "unit.speed",
+      "apply_mode": "LIVE",
+      "integrity": "COSMETIC",
+      "label_key": "tweak.replay_speed.label",
+      "description_key": "tweak.replay_speed.desc",
+      "tags": [
+        "replay",
+        "animation"
+      ]
+    }
+  ]
+}
