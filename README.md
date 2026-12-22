@@ -1,134 +1,140 @@
-# 移糖豆大作战（Tangdou Online）
+# Tangdou Online (移糖豆大作战)
 
-一款支持 **双人实时联机**、**跨端互通** 与 **实时语音连麦** 的 2D 卡通策略桌游。双方各自秘密排布 25 颗五色糖豆，通过石头剪刀布决出先手，轮流盲选颜色从对手队底踢飞补位，终局全景揭晓并支持逐回合复盘。
+<p align="center">
+  <strong>English</strong> | <a href="README.zh-CN.md">简体中文</a>
+</p>
 
----
+<p align="center">
+  <img src="docs/screenshots/gameplay-battle.png" alt="Tangdou Online Gameplay Screenshot" width="860" />
+</p>
 
-## 核心特性
-
-- **五阶段权威联机状态机（`tangdou-online-v1`）**
-  1. **房间集合（`lobby`）**：支持一键快速自动匹配（`/ws?mode=quick`）与 4–8 位房号直连，支持房间上锁/解锁（上锁房自动跳过快速匹配，仅房号直连进入）。
-  2. **秘密布阵（`prep`）**：3 分钟限时排布 25 颗五色糖豆（红/绿/蓝/黄/褐各 5 颗），支持点选移动、拖拽及一键预设（随机打乱 / 彩虹交替 / 同色分组），双方排列互不可见。
-  3. **猜拳定先手（`rps`）**：石头剪刀布每轮限时 10 秒，超时自动判负，平局自动重赛。
-  4. **盲攻对决（`battle`）**：轮流暗选一种颜色，从对手队底（`#1`）向队尾（`#25`）扫描首颗同色糖豆，连同其前方糖豆一并踢飞并向前补位；攻方在分出胜负前看不到攻击效果，受击方即时看到最新队列与被踢飞明细。率先清空对手 25 颗糖豆者获胜。
-  5. **终局全景揭晓与复盘（`finished`）**：完整公开双方初始 25 颗糖豆队列、胜负统计，内置可调倍速（0.75x / 1x / 1.5x / 2x）的逐回合动态复盘播放器，支持双方确认「再来一局」。
-- **多端客户端互通**
-  - **Godot 4.7 客户端（桌面 / Web）**：原生 2D 卡通桌面渲染与动画，可导出 WebAssembly 网页版。
-  - **Uni-app 轻量化客户端（H5 / 微信小程序 / 支付宝 / 抖音 / App）**：Vue 3 + TypeScript 实现，完整复刻五阶段联机玩法与终局复盘，与 Godot 网页版共享同一权威服务端直接互通对战。
-- **三层跨端实时语音连麦**
-  - 浏览器之间（H5 / Godot Web ↔ H5 / Godot Web）：标准 **WebRTC** 点对点实时语音。
-  - 微信小程序之间：微信官方实时语音 **`wx.joinVoIPChat`**。
-  - 跨平台（小程序 ↔ 浏览器）或受限网络：自动降级为 **按住说话（`voice_clip`）** 实时对讲。
-- **断线重连与服务端高可靠保护**
-  - 私有 `resume_token` 持久化，支持「最近未结束对局」一键返回。
-  - 掉线默认保留原席位 **4 分钟**，布阵 / 猜拳 / 盲攻阶段倒计时自动暂停；支持在线对手选择「继续等待」「生成 6 位一次性接管口令（换设备恢复）」或「超时判胜」。
-  - 关键状态变更自动原子落盘 JSON 快照，服务端重启后自动恢复活跃房间。
+A real-time two-player 2D cartoon strategy tabletop game with **cross-platform multiplayer** and **live voice chat**. Both players secretly arrange 25 five-color candy beans, decide who goes first with Rock-Paper-Scissors, and take turns blind-picking colors to kick beans from the bottom of the opponent's queue—culminating in a full grand reveal and step-by-step match replay.
 
 ---
 
-## 项目结构
+## Key Features
+
+- **5-Phase Authoritative Multiplayer State Machine (`tangdou-online-v1`)**
+  1. **Lobby (`lobby`)**: Supports one-click Quick Match (`/ws?mode=quick`) and 4–8 character room codes, plus room lock/unlock (locked rooms are skipped by Quick Match and accessible by room code only).
+  2. **Secret Prep (`prep`)**: 3-minute timer to arrange 25 candy beans (5 each of Red, Green, Blue, Yellow, Brown) via drag/tap insertion or one-click presets (Shuffle / Rainbow / Grouped). Arrangements stay hidden from the opponent.
+  3. **Rock-Paper-Scissors (`rps`)**: 10-second timer per round to determine the first player; timeout forfeits the round and ties automatically rematch.
+  4. **Blind Battle (`battle`)**: Players alternate picking a color blindly. Starting from slot `#1` (bottom) toward `#25` (tail), the first matching bean and everything ahead of it are kicked out while remaining beans shift forward. Attackers cannot see their own hit results until the game ends, while defenders immediately see which beans were removed. First to clear all 25 opponent beans wins.
+  5. **Grand Reveal & Replay (`finished`)**: Reveals both players' initial 25-bean queues, match statistics, and an interactive turn-by-turn replay player (0.75x / 1x / 1.5x / 2x speed), with mutual Rematch support.
+- **Cross-Platform Interoperable Clients**
+  - **Godot 4.7 Client (Desktop & Web)**: Native 2D cartoon table rendering and animations, exportable to WebAssembly.
+  - **Uni-app Lightweight Client (H5 / WeChat Mini Program / Alipay / Douyin / App)**: Built with Vue 3 + TypeScript, sharing the exact same authoritative server so Web, Mini Program, and Godot players can match and play together directly.
+- **3-Tier Cross-Platform Voice Chat**
+  - Browser ↔ Browser (H5 / Godot Web): Peer-to-peer **WebRTC** real-time voice.
+  - WeChat Mini Program ↔ WeChat Mini Program: Native **`wx.joinVoIPChat`**.
+  - Cross-platform (Mini Program ↔ Browser) or restricted networks: Seamless fallback to **Push-to-Talk (`voice_clip`)** voice messages.
+- **Disconnect Resilience & Server Snapshots**
+  - Persistent `resume_token` with one-click return to unfinished matches.
+  - 4-minute seat reservation on disconnect with automatic phase timer pause; the online opponent can extend wait time, issue a one-time 6-digit takeover code (for switching devices), or claim victory after grace expiry.
+  - Atomic JSON state snapshots automatically restore active rooms across server restarts.
+
+---
+
+## Project Structure
 
 ```text
 .
-├── project.godot              # Godot 4.7 主客户端工程配置
-├── scenes/                    # Godot 主场景
-├── scripts/                   # Godot 游戏逻辑、联机协议与 WebRTC 语音桥接
-│   ├── game/                  # prep / rps / battle / reveal 等各阶段脚本
-│   ├── net/                   # WebSocket 连接、协议编解码、语音信令
-│   └── main.gd                # 主状态控制器
-├── autoload/                  # Godot 全局单例（音效、存档、国际化、调参）
-├── localization/              # 中文本地化文案
-├── server/                    # Node.js (ws) 权威联机服务端与自动化测试
+├── project.godot              # Godot 4.7 main client project
+├── scenes/                    # Godot main scene
+├── scripts/                   # Godot gameplay stages, netcode & WebRTC voice bridge
+│   ├── game/                  # prep / rps / battle / reveal stage controllers
+│   ├── net/                   # WebSocket connection, protocol codec & voice signaling
+│   └── main.gd                # Main game flow controller
+├── autoload/                  # Godot autoload singletons (audio, save, i18n, tuning)
+├── localization/              # Localization strings
+├── server/                    # Node.js (ws) authoritative server & automated tests
 │   ├── authoritative_server.mjs
 │   ├── server.test.mjs
 │   └── e2e_clients.mjs
 ├── clients/
-│   └── uni-app/               # Vue 3 + TypeScript 多端轻量化客户端（H5 / 小程序 / App）
-│       ├── src/core/          # 协议、连接、三层语音引擎、本地存储、音效
-│       ├── src/components/    # 糖豆槽位、顶栏、语音浮层、掉线恢复、设置与隐私弹窗
-│       ├── src/pages/         # 主对局页（index）与用户协议/隐私页（legal）
-│       └── tests/             # 协议核心单元测试
-├── test/                      # Godot 测试套件
-└── tools/                     # 校验、构建与截图脚本
+│   └── uni-app/               # Vue 3 + TypeScript multi-platform client (H5 / Mini Program / App)
+│       ├── src/core/          # Protocol, connection, 3-tier voice engine, storage, audio
+│       ├── src/components/    # CandySlot, TopBar, VoiceOverlay, OfflineRecoveryBar, modals
+│       ├── src/pages/         # Main match page (index) & legal/privacy page (legal)
+│       └── tests/             # Protocol unit tests
+├── docs/screenshots/          # README showcase screenshots
+├── test/                      # Godot test suite
+└── tools/                     # Verification, build & capture scripts
 ```
 
 ---
 
-## 快速开始
+## Quick Start
 
-### 1. 启动 Node.js 权威联机服务端
-
-环境要求：Node.js 18+（推荐 20+）
+### 1. Start the Authoritative Server (Node.js 18+)
 
 ```bash
 cd server
-npm install   # 或 pnpm install --frozen-lockfile --prod
+npm install   # or pnpm install --frozen-lockfile --prod
 HOST=0.0.0.0 PORT=8788 node authoritative_server.mjs
 ```
 
-启动后可访问：
-- 健康检查：`http://127.0.0.1:8788/healthz`
-- WebSocket 入口：`ws://127.0.0.1:8788/ws`
+- Health check: `http://127.0.0.1:8788/healthz`
+- WebSocket endpoint: `ws://127.0.0.1:8788/ws`
 
-运行服务端自动化测试：
+Run server tests:
 
 ```bash
 cd server
 node --test server.test.mjs
 ```
 
-### 2. 运行 / 构建 Uni-app 多端客户端（H5 & 微信小程序）
+### 2. Run / Build the Uni-app Multi-Platform Client
 
 ```bash
 cd clients/uni-app
 npm install
 ```
 
-- **本地启动 H5 开发预览**：
+- **Start H5 dev server** (proxies `/ws` and `/api` to `127.0.0.1:8788` on port `5173`):
   ```bash
   npm run dev:h5
   ```
-- **构建 H5 生产包**（输出至 `clients/uni-app/dist/build/h5`）：
+- **Build H5 production bundle** (`clients/uni-app/dist/build/h5`):
   ```bash
   npm run build:h5
   ```
-- **构建微信小程序包**（输出至 `clients/uni-app/dist/build/mp-weixin`，用微信开发者工具导入运行）：
+- **Build WeChat Mini Program** (`clients/uni-app/dist/build/mp-weixin`, open in WeChat DevTools):
   ```bash
   npm run build:mp-weixin
   ```
-- **类型检查与协议单元测试**：
+- **Type check & unit tests**:
   ```bash
   npm run type-check
   npm test
   ```
 
-> 环境变量配置可参考 [`clients/uni-app/.env.example`](clients/uni-app/.env.example)（支持自定义默认 `VITE_DEFAULT_WS_URL`、微信小程序 `VITE_WECHAT_APPID` 及云开发语音签名配置）。
+> See [`clients/uni-app/.env.example`](clients/uni-app/.env.example) for configuring `VITE_DEFAULT_WS_URL`, `VITE_WECHAT_APPID`, and optional WeChat Cloud VoIP signing.
 
-### 3. 运行 / 导出 Godot 4.7 客户端
+### 3. Run / Export the Godot 4.7 Client
 
-- 使用 **Godot 4.7+** 打开根目录 [`project.godot`](project.godot) 即可运行。
-- 导出 Web 版本：
+- Open [`project.godot`](project.godot) in **Godot 4.7+** to run directly.
+- Export the Web build:
   ```bash
   npm run export
   ```
 
 ---
 
-## 权威服务端环境变量
+## Server Environment Variables
 
-| 环境变量 | 默认值 | 说明 |
+| Variable | Default | Description |
 | :--- | :--- | :--- |
-| `HOST` | `127.0.0.1` | 监听地址（局域网/公网联机请设为 `0.0.0.0`） |
-| `PORT` | `8788` | HTTP 与 WebSocket 端口 |
-| `RPS_DURATION_MS` | `10000` | 猜拳每轮限时（毫秒） |
-| `RECONNECT_GRACE_MS` | `240000` | 掉线席位保留时长（毫秒，默认 4 分钟） |
-| `TAKEOVER_CODE_TTL_MS` | `300000` | 一次性 6 位接管口令有效期（毫秒） |
-| `VOICE_RECONNECT_GRACE_MS` | `15000` | 语音闪断自动恢复宽限期（毫秒） |
-| `VOICE_ICE_SERVERS_JSON` | Google STUN | 自定义 WebRTC STUN/TURN 服务器 JSON 数组 |
-| `STATE_SNAPSHOT_FILE` | `server/data/rooms_snapshot.json` | 房间状态原子快照路径（设为 `off` 可关闭） |
+| `HOST` | `127.0.0.1` | Bind address (use `0.0.0.0` for LAN / public access) |
+| `PORT` | `8788` | HTTP & WebSocket port |
+| `RPS_DURATION_MS` | `10000` | Rock-Paper-Scissors time limit per round (ms) |
+| `RECONNECT_GRACE_MS` | `240000` | Disconnect seat reservation window (ms, default 4 min) |
+| `TAKEOVER_CODE_TTL_MS` | `300000` | One-time 6-digit seat takeover code TTL (ms) |
+| `VOICE_RECONNECT_GRACE_MS` | `15000` | Voice brief-disconnect auto-recovery grace (ms) |
+| `VOICE_ICE_SERVERS_JSON` | Google STUN | Custom WebRTC STUN/TURN servers JSON array |
+| `STATE_SNAPSHOT_FILE` | `server/data/rooms_snapshot.json` | Atomic room snapshot path (set `off` to disable) |
 
 ---
 
-## 开源许可
+## License
 
-本项目基于 [MIT License](LICENSE) 开源。部分内置字体与第三方素材遵循其各自开源协议，详见 `docs/provenance/` 目录。
+Released under the [MIT License](LICENSE). Bundled fonts and third-party assets follow their respective open-source licenses; see `docs/provenance/` for details.
