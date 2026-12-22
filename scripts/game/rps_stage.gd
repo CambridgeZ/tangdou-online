@@ -66,7 +66,7 @@ func _build_ui() -> void:
 	_round_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	header.add_child(_round_label)
 
-	_subtitle_label = CandyTheme.make_label("限时 10 秒出拳：胜者先手盲攻，超时未操作自动判负，平局自动重赛！", 15, CandyTheme.COLOR_MUTED, CandyTheme.FONT_MEDIUM_PATH)
+	_subtitle_label = CandyTheme.make_label("限时 10 秒出拳：胜者先手攻击，超时未操作自动判负，平局自动重赛！", 15, CandyTheme.COLOR_MUTED, CandyTheme.FONT_MEDIUM_PATH)
 	_subtitle_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_subtitle_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	header.add_child(_subtitle_label)
@@ -336,20 +336,20 @@ func apply_state(snapshot: Dictionary, my_role: String) -> void:
 			var loser_name := left_title if loser == left_side else right_title
 			var win_name := left_title if winner == left_side else right_title
 			if not is_spectator and winner == my_role:
-				_result_label.text = "对手 10 秒超时未出拳，自动判负！你赢得先手，即将率先盲攻…"
+				_result_label.text = "对手 10 秒超时未出拳，自动判负！你赢得先手，即将率先攻击…"
 				_result_banner.add_theme_stylebox_override("panel", CandyTheme.make_panel(Color("e6faee"), CandyTheme.COLOR_MINT, 16, 3, 12, 3))
 			elif not is_spectator and loser == my_role:
-				_result_label.text = "10 秒超时未出拳，本轮自动判负！%s 赢得先手，即将进入盲攻…" % win_name
+				_result_label.text = "10 秒超时未出拳，本轮自动判负！%s 赢得先手，即将进入攻击阶段…" % win_name
 				_result_banner.add_theme_stylebox_override("panel", CandyTheme.make_panel(Color("ffecea"), CandyTheme.COLOR_CORAL, 16, 3, 12, 3))
 			else:
-				_result_label.text = "%s 10 秒超时未出拳自动判负！%s 赢得先手，即将进入盲攻…" % [loser_name, win_name]
+				_result_label.text = "%s 10 秒超时未出拳自动判负！%s 赢得先手，即将进入攻击阶段…" % [loser_name, win_name]
 				_result_banner.add_theme_stylebox_override("panel", CandyTheme.make_panel(Color("e6f3ff"), CandyTheme.COLOR_SKY, 16, 3, 12, 3))
 		elif not is_spectator and winner == my_role:
-			_result_label.text = "你赢得先手！即将率先发起盲攻…"
+			_result_label.text = "你赢得先手！即将率先发起攻击…"
 			_result_banner.add_theme_stylebox_override("panel", CandyTheme.make_panel(Color("e6faee"), CandyTheme.COLOR_MINT, 16, 3, 12, 3))
 		else:
 			var win_name := left_title if winner == left_side else right_title
-			_result_label.text = "%s 赢得先手！即将进入盲攻对决…" % win_name
+			_result_label.text = "%s 赢得先手！即将进入攻击阶段…" % win_name
 			_result_banner.add_theme_stylebox_override("panel", CandyTheme.make_panel(Color("e6f3ff"), CandyTheme.COLOR_SKY, 16, 3, 12, 3))
 
 		for choice: String in _choice_buttons:

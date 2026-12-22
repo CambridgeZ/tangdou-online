@@ -15,7 +15,7 @@ const PHASE_STEPS := [
 	["lobby", "1 集合"],
 	["prep", "2 秘密布阵"],
 	["rps", "3 猜拳先手"],
-	["battle", "4 暗选盲攻"],
+	["battle", "4 攻击阶段"],
 	["finished", "5 终局揭晓"],
 ]
 const LANDSCAPE_SCALE_SIZE := Vector2i(1280, 720)
@@ -361,7 +361,7 @@ func _build_title_menu() -> void:
 	var badge := PanelContainer.new()
 	badge.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	badge.add_theme_stylebox_override("panel", CandyTheme.make_pill(Color("fff0b8"), CandyTheme.COLOR_INK, 16, 5))
-	badge.add_child(CandyTheme.make_label("双人实时联机 · 秘密布阵 · 盲攻推理", 14, CandyTheme.COLOR_INK, CandyTheme.FONT_CAPTION_PATH))
+	badge.add_child(CandyTheme.make_label("双人实时联机 · 秘密布阵 · 策略攻击", 14, CandyTheme.COLOR_INK, CandyTheme.FONT_CAPTION_PATH))
 	_title_left_v.add_child(badge)
 
 	_title_main_label = CandyTheme.make_label(I18n.t("app.title"), 62, CandyTheme.COLOR_INK, CandyTheme.FONT_TITLE_PATH)
@@ -401,7 +401,7 @@ func _build_title_menu() -> void:
 	var rule_lines := [
 		["1", "每人拥有 25 颗糖豆（红/绿/蓝/黄/褐各 5 颗），3 分钟内秘密排布顺序。", CandyTheme.COLOR_CORAL],
 		["2", "开局通过石头剪刀布决定先手，平局自动重赛直到分出先后。", CandyTheme.COLOR_SKY],
-		["3", "双方轮流暗选颜色（每步限 60 秒，超时视为放弃），从对方队底数到首颗同色豆连同前方一并踢走补位。", CandyTheme.COLOR_MINT],
+		["3", "双方轮流选择颜色攻击（每步限 60 秒，超时视为放弃），从对方队底数到首颗同色豆连同前方一并踢走补位。", CandyTheme.COLOR_MINT],
 		["4", "攻方在胜负前看不到自己的攻击效果，但受击方会立刻看到自己哪些豆子没了；清空对手 25 颗即刻大揭晓！", CandyTheme.COLOR_LAVENDER],
 	]
 	for item: Array in rule_lines:

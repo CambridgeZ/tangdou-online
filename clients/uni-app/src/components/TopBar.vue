@@ -142,7 +142,7 @@ const phaseLabel = computed(() => {
     case 'rps':
       return '猜拳定先手';
     case 'battle':
-      return '盲攻对决';
+      return '攻击阶段';
     case 'finished':
       return '终局揭晓';
     default:

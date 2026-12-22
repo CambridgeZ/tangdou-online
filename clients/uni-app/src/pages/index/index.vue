@@ -12,7 +12,7 @@
           <image src="/static/ui/logo.png" class="hero-logo" mode="aspectFit" />
           <view class="hero-titles">
             <text class="hero-title">移糖豆大作战</text>
-            <text class="hero-sub">双人实时联机 · 秘密布阵 · 盲攻博弈</text>
+            <text class="hero-sub">双人实时联机 · 秘密布阵 · 策略攻击</text>
           </view>
           <view class="mini-btn btn-warm" @click="settingsOpen = true">设置</view>
         </view>
@@ -28,7 +28,7 @@
         </view>
 
         <text class="hero-desc">
-          秘密排布 25 颗五色糖豆，石头剪刀布定先手，轮流盲选颜色从队底踢飞补位，终局全景揭晓复盘！
+          秘密排布 25 颗五色糖豆，石头剪刀布定先手，轮流选择颜色从队底踢飞补位，终局全景揭晓复盘！
         </text>
       </view>
 
@@ -254,23 +254,39 @@
             {{
               prepLocked
                 ? '你已锁定阵容，等待对手锁定后进入猜拳定先手（可解锁继续微调）。'
-                : selectedPrepIdx >= 0
-                  ? `已选中 #${selectedPrepIdx + 1} 号糖豆，点击任意槽位即可移动插入（再点自己取消）。`
-                  : '点击任意糖豆再点目标位置即可移动排序，#1 为队底（最先被扫描踢出），#25 为队尾。'
+                : dragState.active && dragState.color
+                  ? `正在拖动 #${dragState.currentIdx + 1} 号${BEAN_META[dragState.color].name}，松手即落位！`
+                  : selectedPrepIdx >= 0
+                    ? `已选中 #${selectedPrepIdx + 1} 号糖豆，点击任意槽位即可移动插入（再点自己取消）。`
+                    : '按住任意糖豆直接拖拽即可实时挤开顺移，也支持点击两格移动；#1 为队底，#25 为队尾。'
             }}
           </text>
 
-          <!-- 5x5 糖豆布阵网格 -->
-          <view class="bean-grid">
-            <CandySlot
+          <!-- 5x5 糖豆布阵网格（支持桌面鼠标 & 手机触屏实时拖拽插入） -->
+          <view
+            id="prep-bean-grid"
+            class="bean-grid"
+            :class="{ 'is-prep-draggable': !prepLocked }"
+            @touchmove.stop.prevent="onPrepTouchMove"
+            @touchend="onPrepTouchEnd"
+            @touchcancel="onPrepTouchCancel"
+          >
+            <view
               v-for="(color, idx) in localQueue"
               :key="idx"
-              :index="idx"
-              :color="color"
-              :selected="selectedPrepIdx === idx"
-              :drop-target="selectedPrepIdx >= 0 && selectedPrepIdx !== idx"
-              @select="onPrepSlotSelect"
-            />
+              class="prep-slot-wrap"
+              @mousedown.prevent="onPrepMouseDown(idx, $event)"
+              @touchstart="onPrepTouchStart(idx, $event)"
+            >
+              <CandySlot
+                :index="idx"
+                :color="color"
+                :selected="!dragState.active && selectedPrepIdx === idx"
+                :dragging="dragState.active && dragState.currentIdx === idx"
+                :drop-target="!dragState.active && selectedPrepIdx >= 0 && selectedPrepIdx !== idx"
+                @select="onPrepSlotSelect"
+              />
+            </view>
           </view>
 
           <!-- 预设排布工具栏 -->
@@ -278,6 +294,9 @@
             <view class="mini-btn btn-warm" @click="applyPreset('shuffle')">🎲 随机打乱</view>
             <view class="mini-btn btn-warm" @click="applyPreset('rainbow')">🌈 彩虹交替</view>
             <view class="mini-btn btn-warm" @click="applyPreset('grouped')">📦 同色分组</view>
+            <view class="mini-btn btn-warm" @click="reverseArrangement">↔ 前后翻转</view>
+            <view class="mini-btn btn-warm" @click="shiftArrangement(-1)">⬅ 前移一位</view>
+            <view class="mini-btn btn-warm" @click="shiftArrangement(1)">➡ 后移一位</view>
           </view>
 
           <view class="stage-actions">
@@ -413,7 +432,7 @@
         </view>
       </view>
 
-      <!-- ==================== 阶段 4：BATTLE 盲攻对决 ==================== -->
+      <!-- ==================== 阶段 4：BATTLE 攻击阶段 ==================== -->
       <view v-else-if="phase === 'battle'" class="battle-wrap">
         <!-- 顶部回合与倒计时卡片 -->
         <view
@@ -429,7 +448,7 @@
               {{
                 isPlayer
                   ? isMyTurn
-                    ? '轮到你盲选出招！'
+                    ? '轮到你选择颜色攻击！'
                     : `等待 ${peerName} 出招…`
                   : `轮到 ${currentTurnName} 出招`
               }}
@@ -449,12 +468,18 @@
           </view>
         </view>
 
-        <!-- 出招色板（玩家可见） -->
+        <!-- 出招色板（玩家可见，先选色再点击确认） -->
         <view v-if="isPlayer" class="attack-card cartoon-card">
           <view class="section-head">
-            <text class="section-title">盲选颜色踢豆</text>
+            <text class="section-title">选择颜色攻击</text>
             <text class="section-meta">
-              {{ isMyTurn ? '点击颜色立即出招' : '对手思考中，暂不可选' }}
+              {{
+                !isMyTurn
+                  ? '对手思考中，暂不可选'
+                  : selectedAttackColor
+                    ? `已选「${BEAN_META[selectedAttackColor].name}」，点击下方按钮确认出招`
+                    : '先点击一种颜色，再点击确认出招'
+              }}
             </text>
           </view>
           <view class="color-picker-row">
@@ -462,15 +487,39 @@
               v-for="color in COLORS"
               :key="color"
               class="color-btn"
-              :class="{ 'is-disabled': !isMyTurn || !roomState?.both_connected }"
-              :style="{ backgroundColor: BEAN_META[color].bg, borderColor: BEAN_META[color].color }"
-              @click="pickAttack(color)"
+              :class="{
+                'is-selected': selectedAttackColor === color,
+                'is-disabled': !isMyTurn || !roomState?.both_connected,
+              }"
+              :style="{
+                backgroundColor: BEAN_META[color].bg,
+                borderColor: selectedAttackColor === color ? '#3c2618' : BEAN_META[color].color,
+              }"
+              @click="selectAttackColor(color)"
             >
+              <text v-if="selectedAttackColor === color" class="color-picked-badge">✓</text>
               <image :src="BEAN_META[color].img" class="color-btn-img" mode="aspectFit" />
               <text class="color-btn-name" :style="{ color: BEAN_META[color].text }">
                 {{ BEAN_META[color].name }}
               </text>
             </view>
+          </view>
+          <view
+            class="cartoon-btn btn-block attack-confirm-btn"
+            :class="
+              isMyTurn && roomState?.both_connected && selectedAttackColor
+                ? 'btn-mint'
+                : 'btn-warm is-disabled'
+            "
+            @click="confirmAttack"
+          >
+            {{
+              !isMyTurn
+                ? '等待对手出招…'
+                : selectedAttackColor
+                  ? `确认选择：${BEAN_META[selectedAttackColor].name}`
+                  : '先点击选色'
+            }}
           </view>
         </view>
 
@@ -544,7 +593,7 @@
                 {{
                   item.timed_out
                     ? '超时自动跳过'
-                    : `盲选了 ${item.color ? BEAN_META[item.color].name : '未知'}（效果终局揭晓）`
+                    : `选择了 ${item.color ? BEAN_META[item.color].name : '未知'}（效果终局揭晓）`
                 }}
               </text>
             </view>
@@ -577,7 +626,7 @@
         <view v-if="!isPlayer" class="stage-card cartoon-card spectator-box">
           <image :src="MYSTERY_BEAN_IMG" class="mystery-icon" mode="aspectFit" />
           <text class="spectator-text">
-            盲攻激战进行中（已进行 {{ roomState?.battle?.turn_timeline?.length || 0 }} 回合），终局将完整公开双方队列与逐回合复盘！
+            对局攻击进行中（已进行 {{ roomState?.battle?.turn_timeline?.length || 0 }} 回合），终局将完整公开双方队列与逐回合复盘！
           </text>
         </view>
       </view>
@@ -679,7 +728,7 @@
               {{ roomState.players[currentReplayEntry.attacker].name || currentReplayEntry.attacker }}
               <template v-if="currentReplayEntry.timed_out">超时跳过。</template>
               <template v-else>
-                盲选「{{ currentReplayEntry.color ? BEAN_META[currentReplayEntry.color].name : '' }}」攻击
+                选择「{{ currentReplayEntry.color ? BEAN_META[currentReplayEntry.color].name : '' }}」攻击
                 {{ roomState.players[currentReplayEntry.target].name || currentReplayEntry.target }}：
                 {{
                   currentReplayEntry.hit
@@ -723,6 +772,23 @@
       @agree="onPrivacyAgree"
       @disagree="onPrivacyDisagree"
     />
+
+    <!-- 拖拽时顶层浮起的糖豆卡（Ghost Card，跟随手指/鼠标并带倾斜动画） -->
+    <view
+      v-if="dragState.active && dragState.color"
+      class="drag-ghost-card"
+      :style="dragGhostStyle"
+    >
+      <view class="ghost-head">
+        <text class="ghost-num">#{{ dragState.currentIdx + 1 }}</text>
+        <text v-if="dragState.currentIdx === 0" class="ghost-tag tag-bottom">队底</text>
+        <text v-else-if="dragState.currentIdx === 24" class="ghost-tag tag-tail">队尾</text>
+      </view>
+      <image :src="BEAN_META[dragState.color].img" class="ghost-img" mode="aspectFit" />
+      <text class="ghost-name" :style="{ color: BEAN_META[dragState.color].text }">
+        {{ BEAN_META[dragState.color].short }}
+      </text>
+    </view>
 
     <!-- 设置弹窗 -->
     <SettingsModal
@@ -883,8 +949,66 @@ const localQueue = ref<BeanColor[]>(makePresetArrangement('shuffle'));
 const selectedPrepIdx = ref<number>(-1);
 const prepLocked = computed(() => Boolean(roomState.value?.prep?.your_locked));
 
+// Godot 风格实时拖拽插入重排状态
+interface GridRect {
+  left: number;
+  top: number;
+  width: number;
+  height: number;
+}
+const dragState = reactive<{
+  pressing: boolean;
+  active: boolean;
+  isTouch: boolean;
+  originIdx: number;
+  currentIdx: number;
+  color: BeanColor | '';
+  startX: number;
+  startY: number;
+  x: number;
+  y: number;
+  prevX: number;
+  tiltDeg: number;
+  cellW: number;
+  cellH: number;
+}>({
+  pressing: false,
+  active: false,
+  isTouch: false,
+  originIdx: -1,
+  currentIdx: -1,
+  color: '',
+  startX: 0,
+  startY: 0,
+  x: 0,
+  y: 0,
+  prevX: 0,
+  tiltDeg: 0,
+  cellW: 72,
+  cellH: 72,
+});
+let dragStartQueue: BeanColor[] = [];
+let dragGridRect: GridRect | null = null;
+let lastShiftSfxAt = 0;
+let suppressNextClickUntil = 0;
+
+const dragGhostStyle = computed(() => {
+  const meta = dragState.color ? BEAN_META[dragState.color] : null;
+  const tilt = settings.value.reducedMotion ? 0 : dragState.tiltDeg;
+  return {
+    left: `${dragState.x}px`,
+    top: `${dragState.y}px`,
+    width: `${Math.max(58, Math.min(118, dragState.cellW))}px`,
+    height: `${Math.max(66, Math.min(96, dragState.cellH))}px`,
+    backgroundColor: meta?.bg || '#fffdf8',
+    borderColor: '#ff6b57',
+    transform: `translate(-50%, -58%) scale(1.08) rotate(${tilt.toFixed(1)}deg)`,
+  };
+});
+
 // 对战本地状态
 const battleLogTab = ref<'attacks' | 'incoming'>('attacks');
+const selectedAttackColor = ref<BeanColor | ''>('');
 const isMyTurn = computed(
   () => isPlayer.value && roomState.value?.battle?.current_turn === myRole.value,
 );
@@ -992,9 +1116,14 @@ const connection = new GameConnection({
     // 更新本地布阵队列
     if (packet.phase === 'prep' && packet.prep && isValidArrangement(packet.prep.your_queue)) {
       if (prevPhase !== 'prep' || packet.prep.your_locked) {
+        if (dragState.pressing || dragState.active) {
+          cancelPrepDrag(false);
+        }
         localQueue.value = packet.prep.your_queue.slice();
         selectedPrepIdx.value = -1;
       }
+    } else if (dragState.pressing || dragState.active) {
+      cancelPrepDrag(false);
     }
 
     // 进入终局初始化复盘
@@ -1022,6 +1151,11 @@ const connection = new GameConnection({
     if (packet.event && packet.event.seq > lastEventSeq) {
       lastEventSeq = packet.event.seq;
       handleRoomEvent(packet.event.kind, packet.event.actor);
+    }
+
+    // 回合切换或离开 battle 时清空已选颜色
+    if (packet.phase !== 'battle' || packet.battle?.current_turn !== myRole.value) {
+      selectedAttackColor.value = '';
     }
 
     lastPhase = packet.phase;
@@ -1124,6 +1258,7 @@ onShareAppMessage(() => {
 onUnload(() => {
   clearInterval(clockTimer);
   stopReplay();
+  unbindWindowDragListeners();
   if (toastTimer) clearTimeout(toastTimer);
   voiceController.stop();
   connection.disconnect(true);
@@ -1313,6 +1448,9 @@ function toggleLobbyReady() {
 }
 
 function onPrepSlotSelect(idx: number) {
+  if (Date.now() < suppressNextClickUntil) {
+    return;
+  }
   if (prepLocked.value) {
     showToast('阵容已锁定，如需修改请先点击解锁');
     return;
@@ -1328,6 +1466,249 @@ function onPrepSlotSelect(idx: number) {
     return;
   }
   const next = moveBeanInsert(localQueue.value, selectedPrepIdx.value, idx);
+  localQueue.value = next;
+  selectedPrepIdx.value = -1;
+  audioManager.play('bean_pop');
+  connection.send({ type: 'update_arrangement', queue: next });
+}
+
+function measurePrepGridRect(): GridRect | null {
+  // #ifdef H5
+  if (typeof document !== 'undefined') {
+    const el = document.getElementById('prep-bean-grid');
+    if (el) {
+      const r = el.getBoundingClientRect();
+      if (r.width > 0 && r.height > 0) {
+        return { left: r.left, top: r.top, width: r.width, height: r.height };
+      }
+    }
+  }
+  // #endif
+  return dragGridRect;
+}
+
+function refreshPrepGridRectAsync() {
+  const syncRect = measurePrepGridRect();
+  if (syncRect) {
+    dragGridRect = syncRect;
+    dragState.cellW = syncRect.width / 5;
+    dragState.cellH = syncRect.height / 5;
+    return;
+  }
+  try {
+    uni
+      .createSelectorQuery()
+      .select('#prep-bean-grid')
+      .boundingClientRect(res => {
+        const rect = Array.isArray(res) ? res[0] : res;
+        if (rect && rect.width && rect.height) {
+          dragGridRect = {
+            left: Number(rect.left || 0),
+            top: Number(rect.top || 0),
+            width: Number(rect.width),
+            height: Number(rect.height),
+          };
+          dragState.cellW = dragGridRect.width / 5;
+          dragState.cellH = dragGridRect.height / 5;
+        }
+      })
+      .exec();
+  } catch {}
+}
+
+function hitTestPrepSlot(clientX: number, clientY: number): number {
+  const rect = measurePrepGridRect();
+  if (!rect || rect.width <= 0 || rect.height <= 0) return -1;
+  dragGridRect = rect;
+  const col = Math.max(0, Math.min(4, Math.floor(((clientX - rect.left) / rect.width) * 5)));
+  const row = Math.max(0, Math.min(4, Math.floor(((clientY - rect.top) / rect.height) * 5)));
+  return row * 5 + col;
+}
+
+function beginPrepPress(idx: number, clientX: number, clientY: number, isTouch: boolean) {
+  if (prepLocked.value || phase.value !== 'prep' || !isPlayer.value) return;
+  const color = localQueue.value[idx];
+  if (!color) return;
+  refreshPrepGridRectAsync();
+  dragStartQueue = localQueue.value.slice();
+  dragState.pressing = true;
+  dragState.active = false;
+  dragState.isTouch = isTouch;
+  dragState.originIdx = idx;
+  dragState.currentIdx = idx;
+  dragState.color = color;
+  dragState.startX = clientX;
+  dragState.startY = clientY;
+  dragState.x = clientX;
+  dragState.y = clientY;
+  dragState.prevX = clientX;
+  dragState.tiltDeg = 0;
+}
+
+function updatePrepDragPointer(clientX: number, clientY: number) {
+  if (!dragState.pressing) return;
+  const threshold = dragState.isTouch ? 8 : 6;
+  if (!dragState.active) {
+    const dist = Math.hypot(clientX - dragState.startX, clientY - dragState.startY);
+    if (dist < threshold) return;
+    dragState.active = true;
+    selectedPrepIdx.value = -1;
+    audioManager.play('bean_pop');
+  }
+  const dx = clientX - dragState.prevX;
+  dragState.prevX = clientX;
+  dragState.x = clientX;
+  dragState.y = clientY;
+  const targetTilt = Math.max(-10, Math.min(10, dx * 0.75));
+  dragState.tiltDeg = dragState.tiltDeg * 0.65 + targetTilt * 0.35;
+
+  const targetIdx = hitTestPrepSlot(clientX, clientY);
+  if (targetIdx >= 0 && targetIdx < QUEUE_LENGTH && targetIdx !== dragState.currentIdx) {
+    localQueue.value = moveBeanInsert(localQueue.value, dragState.currentIdx, targetIdx);
+    dragState.currentIdx = targetIdx;
+    const now = Date.now();
+    if (now - lastShiftSfxAt >= 50) {
+      lastShiftSfxAt = now;
+      audioManager.play('bean_pop');
+    }
+  }
+}
+
+function finishPrepDrag() {
+  if (!dragState.pressing) return;
+  const wasActive = dragState.active;
+  const changed =
+    wasActive &&
+    (dragStartQueue.length !== localQueue.value.length ||
+      localQueue.value.some((c, i) => c !== dragStartQueue[i]));
+  dragState.pressing = false;
+  dragState.active = false;
+  dragState.originIdx = -1;
+  dragState.currentIdx = -1;
+  dragState.color = '';
+  dragState.tiltDeg = 0;
+  unbindWindowDragListeners();
+  if (wasActive) {
+    suppressNextClickUntil = Date.now() + 260;
+    if (changed) {
+      audioManager.play('lock_confirm');
+      connection.send({ type: 'update_arrangement', queue: localQueue.value });
+    }
+  }
+}
+
+function cancelPrepDrag(revertQueue = true) {
+  const wasActive = dragState.active;
+  dragState.pressing = false;
+  dragState.active = false;
+  dragState.originIdx = -1;
+  dragState.currentIdx = -1;
+  dragState.color = '';
+  dragState.tiltDeg = 0;
+  unbindWindowDragListeners();
+  if (wasActive) {
+    suppressNextClickUntil = Date.now() + 260;
+    if (revertQueue && dragStartQueue.length === QUEUE_LENGTH) {
+      localQueue.value = dragStartQueue.slice();
+      audioManager.play('cancel');
+    }
+  }
+}
+
+// #ifdef H5
+function onWindowMouseMove(ev: MouseEvent) {
+  updatePrepDragPointer(ev.clientX, ev.clientY);
+}
+function onWindowMouseUp() {
+  finishPrepDrag();
+}
+function onWindowKeyDown(ev: KeyboardEvent) {
+  if (ev.key === 'Escape' && (dragState.pressing || dragState.active)) {
+    cancelPrepDrag(true);
+  }
+}
+// #endif
+
+function bindWindowDragListeners() {
+  // #ifdef H5
+  if (typeof window !== 'undefined') {
+    window.addEventListener('mousemove', onWindowMouseMove);
+    window.addEventListener('mouseup', onWindowMouseUp);
+    window.addEventListener('keydown', onWindowKeyDown);
+  }
+  // #endif
+}
+
+function unbindWindowDragListeners() {
+  // #ifdef H5
+  if (typeof window !== 'undefined') {
+    window.removeEventListener('mousemove', onWindowMouseMove);
+    window.removeEventListener('mouseup', onWindowMouseUp);
+    window.removeEventListener('keydown', onWindowKeyDown);
+  }
+  // #endif
+}
+
+function onPrepMouseDown(idx: number, ev: MouseEvent) {
+  if (ev.button !== 0) return;
+  beginPrepPress(idx, ev.clientX, ev.clientY, false);
+  if (dragState.pressing) {
+    bindWindowDragListeners();
+  }
+}
+
+function extractTouchPoint(ev: unknown): { x: number; y: number } | null {
+  const touchEv = ev as { touches?: Array<{ clientX?: number; clientY?: number; pageX?: number; pageY?: number }> };
+  const t = touchEv?.touches?.[0];
+  if (!t) return null;
+  return {
+    x: Number(t.clientX ?? t.pageX ?? 0),
+    y: Number(t.clientY ?? t.pageY ?? 0),
+  };
+}
+
+function onPrepTouchStart(idx: number, ev: unknown) {
+  const pt = extractTouchPoint(ev);
+  if (!pt) return;
+  beginPrepPress(idx, pt.x, pt.y, true);
+}
+
+function onPrepTouchMove(ev: unknown) {
+  if (!dragState.pressing || !dragState.isTouch) return;
+  const pt = extractTouchPoint(ev);
+  if (!pt) return;
+  updatePrepDragPointer(pt.x, pt.y);
+}
+
+function onPrepTouchEnd() {
+  if (!dragState.pressing || !dragState.isTouch) return;
+  finishPrepDrag();
+}
+
+function onPrepTouchCancel() {
+  if (!dragState.pressing || !dragState.isTouch) return;
+  cancelPrepDrag(true);
+}
+
+function reverseArrangement() {
+  if (prepLocked.value) return;
+  const next = localQueue.value.slice().reverse();
+  localQueue.value = next;
+  selectedPrepIdx.value = -1;
+  audioManager.play('bean_pop');
+  connection.send({ type: 'update_arrangement', queue: next });
+}
+
+function shiftArrangement(delta: number) {
+  if (prepLocked.value || localQueue.value.length !== QUEUE_LENGTH) return;
+  const next = localQueue.value.slice();
+  if (delta < 0) {
+    const first = next.shift()!;
+    next.push(first);
+  } else {
+    const last = next.pop()!;
+    next.unshift(last);
+  }
   localQueue.value = next;
   selectedPrepIdx.value = -1;
   audioManager.play('bean_pop');
@@ -1364,8 +1745,21 @@ function pickRps(choice: RpsChoice) {
   connection.send({ type: 'rps_pick', choice });
 }
 
-function pickAttack(color: BeanColor) {
+function selectAttackColor(color: BeanColor) {
   if (!isMyTurn.value || !roomState.value?.both_connected) return;
+  if (selectedAttackColor.value === color) {
+    selectedAttackColor.value = '';
+    audioManager.play('cancel');
+    return;
+  }
+  selectedAttackColor.value = color;
+  audioManager.play('bean_pop');
+}
+
+function confirmAttack() {
+  if (!isMyTurn.value || !roomState.value?.both_connected || !selectedAttackColor.value) return;
+  const color = selectedAttackColor.value;
+  selectedAttackColor.value = '';
   audioManager.play('mystery_launch');
   connection.send({ type: 'attack_pick', color });
 }
@@ -1482,7 +1876,7 @@ function phaseText(p: string): string {
     case 'rps':
       return '猜拳定先手';
     case 'battle':
-      return '盲攻对决';
+      return '攻击阶段';
     default:
       return '进行中';
   }
@@ -1940,6 +2334,75 @@ function phaseText(p: string): string {
   gap: 6px;
 }
 
+.bean-grid.is-prep-draggable {
+  touch-action: none;
+  user-select: none;
+}
+
+.prep-slot-wrap {
+  cursor: grab;
+  user-select: none;
+}
+
+.prep-slot-wrap:active {
+  cursor: grabbing;
+}
+
+.drag-ghost-card {
+  position: fixed;
+  pointer-events: none;
+  z-index: 900;
+  border: 3px solid #ff6b57;
+  border-radius: 15px;
+  padding: 4px 5px 5px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 14px 26px rgba(60, 38, 24, 0.34), 0 4px 0 rgba(60, 38, 24, 0.24);
+  will-change: left, top, transform;
+}
+
+.ghost-head {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.ghost-num {
+  font-size: 10px;
+  font-weight: 800;
+  color: #765640;
+}
+
+.ghost-tag {
+  font-size: 9px;
+  font-weight: 800;
+  padding: 1px 4px;
+  border-radius: 6px;
+  color: #ffffff;
+}
+
+.ghost-tag.tag-bottom {
+  background: #ff6b57;
+}
+
+.ghost-tag.tag-tail {
+  background: #9b72f2;
+}
+
+.ghost-img {
+  width: 38px;
+  height: 38px;
+}
+
+.ghost-name {
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1;
+}
+
 .preset-row {
   display: flex;
   flex-wrap: wrap;
@@ -2094,7 +2557,7 @@ function phaseText(p: string): string {
   color: #5c3c00;
 }
 
-/* ==================== BATTLE 盲攻对决 ==================== */
+/* ==================== BATTLE 攻击阶段 ==================== */
 .battle-wrap {
   display: flex;
   flex-direction: column;
@@ -2142,6 +2605,7 @@ function phaseText(p: string): string {
 }
 
 .color-btn {
+  position: relative;
   border: 3px solid #3c2618;
   border-radius: 14px;
   padding: 8px 4px;
@@ -2150,6 +2614,33 @@ function phaseText(p: string): string {
   align-items: center;
   gap: 4px;
   box-shadow: 0 3px 0 rgba(60, 38, 24, 0.16);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.color-btn.is-selected {
+  transform: translateY(-4px) scale(1.05);
+  box-shadow: 0 6px 0 rgba(60, 38, 24, 0.28), 0 0 0 3px rgba(52, 199, 105, 0.38);
+  z-index: 2;
+}
+
+.color-picked-badge {
+  position: absolute;
+  top: -7px;
+  right: -6px;
+  width: 20px;
+  height: 20px;
+  line-height: 18px;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 900;
+  color: #ffffff;
+  background: #34c769;
+  border: 2px solid #3c2618;
+  border-radius: 999px;
+}
+
+.attack-confirm-btn {
+  margin-top: 2px;
 }
 
 .color-btn.is-disabled {

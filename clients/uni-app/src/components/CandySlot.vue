@@ -117,8 +117,16 @@ const slotStyle = computed(() => {
 }
 
 .candy-slot.is-dragging {
-  opacity: 0.42;
-  transform: scale(0.94);
+  background-color: #f6eadb !important;
+  border-style: dashed;
+  border-color: #ff6b57 !important;
+  box-shadow: inset 0 2px 6px rgba(60, 38, 24, 0.14);
+  transform: scale(0.95);
+}
+
+.candy-slot.is-dragging .bean-img,
+.candy-slot.is-dragging .bean-name {
+  opacity: 0.18;
 }
 
 .candy-slot.is-drop-target {

@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="移糖豆大作战"
-config/description="双人实时联机 2D 卡通策略桌游：秘密排布 25 颗五色糖豆，石头剪刀布定先手，轮流盲选踢豆补位，终局全景揭晓。"
+config/description="双人实时联机 2D 卡通策略桌游：秘密排布 25 颗五色糖豆，石头剪刀布定先手，轮流选择颜色攻击踢豆补位，终局全景揭晓。"
 config/version="1.0.0"
 run/main_scene="res://scenes/main.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")

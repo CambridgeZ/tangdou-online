@@ -450,12 +450,12 @@ func _render_current_frame() -> void:
 			]
 			_step_banner.add_theme_stylebox_override("panel", CandyTheme.make_panel(Color("f4efe8"), CandyTheme.COLOR_GOLD_DARK, 14, 2, 8, 2))
 		elif hit:
-			_step_label.text = "第 %d 回合 · %s 暗选「%s」 -> 击中 %s 队底起第 #%d 颗！连同前方共踢走 %d 颗！" % [
+			_step_label.text = "第 %d 回合 · %s 选择「%s」 -> 击中 %s 队底起第 #%d 颗！连同前方共踢走 %d 颗！" % [
 				int(pending.get("turn", _step_index + 1)), _player_names[attacker], cname, _player_names[highlight_target], highlight_hit_idx + 1, kicked_cnt
 			]
 			_step_banner.add_theme_stylebox_override("panel", CandyTheme.make_panel(Color("ffe8e6"), CandyTheme.COLOR_CORAL, 14, 3, 8, 2))
 		else:
-			_step_label.text = "第 %d 回合 · %s 暗选「%s」 -> %s 队列中已无该颜色，本次攻击落空（踢走 0 颗）！" % [
+			_step_label.text = "第 %d 回合 · %s 选择「%s」 -> %s 队列中已无该颜色，本次攻击落空（踢走 0 颗）！" % [
 				int(pending.get("turn", _step_index + 1)), _player_names[attacker], cname, _player_names[highlight_target]
 			]
 			_step_banner.add_theme_stylebox_override("panel", CandyTheme.make_panel(Color("f4efe8"), CandyTheme.COLOR_WARM_BORDER, 14, 2, 8, 2))
@@ -480,12 +480,12 @@ func _render_current_frame() -> void:
 			]
 			_step_banner.add_theme_stylebox_override("panel", CandyTheme.make_panel(Color("f4efe8"), CandyTheme.COLOR_GOLD_DARK, 14, 2, 8, 2))
 		elif bool(done.get("hit", false)):
-			_step_label.text = "第 %d 回合结算：%s 暗选「%s」踢走 %d 颗，后方糖豆前移补位！%s 剩余 %d 颗" % [
+			_step_label.text = "第 %d 回合结算：%s 选择「%s」踢走 %d 颗，后方糖豆前移补位！%s 剩余 %d 颗" % [
 				int(done.get("turn", _step_index)), _player_names[attacker], cname, int(done.get("kicked_count", 0)), _player_names[target], int(done.get("target_remaining", 0))
 			]
 			_step_banner.add_theme_stylebox_override("panel", CandyTheme.make_panel(Color("e6faee"), CandyTheme.COLOR_MINT, 14, 2, 8, 2))
 		else:
-			_step_label.text = "第 %d 回合结算：%s 暗选「%s」落空，%s 队列保持 %d 颗不变" % [
+			_step_label.text = "第 %d 回合结算：%s 选择「%s」落空，%s 队列保持 %d 颗不变" % [
 				int(done.get("turn", _step_index)), _player_names[attacker], cname, _player_names[target], int(done.get("target_remaining", 0))
 			]
 			_step_banner.add_theme_stylebox_override("panel", CandyTheme.make_panel(Color("f4efe8"), CandyTheme.COLOR_WARM_BORDER, 14, 2, 8, 2))

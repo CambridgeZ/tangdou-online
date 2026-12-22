@@ -85,7 +85,7 @@ func _build_ui() -> void:
 	banner_row.add_theme_constant_override("separation", 12)
 	_turn_banner.add_child(banner_row)
 
-	_turn_label = CandyTheme.make_label("第 1 回合 · 轮到你暗选颜色！", 22, CandyTheme.COLOR_INK, CandyTheme.FONT_TITLE_PATH)
+	_turn_label = CandyTheme.make_label("第 1 回合 · 轮到你选择颜色！", 22, CandyTheme.COLOR_INK, CandyTheme.FONT_TITLE_PATH)
 	_turn_label.autowrap_mode = TextServer.AUTOWRAP_OFF
 	banner_row.add_child(_turn_label)
 
@@ -107,7 +107,7 @@ func _build_ui() -> void:
 	_banner_spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	banner_row.add_child(_banner_spacer)
 
-	_sub_label = CandyTheme.make_label("盲攻规则：看不到己方攻效，受击立见少豆 · 每步限 60 秒", 12, CandyTheme.COLOR_MUTED, CandyTheme.FONT_BOLD_PATH)
+	_sub_label = CandyTheme.make_label("攻击规则：看不到己方攻效，受击立见少豆 · 每步限 60 秒", 12, CandyTheme.COLOR_MUTED, CandyTheme.FONT_BOLD_PATH)
 	banner_row.add_child(_sub_label)
 
 	# 主体左右分栏：左侧=你的实时糖豆队列（挨打立见消失与补位）；右侧=对手密封盲盒舞台 + 时间线
@@ -212,7 +212,7 @@ func _build_ui() -> void:
 		_mystery_beans.append(pic)
 		_mystery_parade.add_child(holder)
 
-	_launch_flash_label = CandyTheme.make_label("你暗选的颜色会秘密踢走对手队底糖豆（效果终局揭晓）；而对手攻你时，左侧会立刻显示你少了哪些豆！", 14, Color("5a3b96"), CandyTheme.FONT_MEDIUM_PATH)
+	_launch_flash_label = CandyTheme.make_label("你选择的颜色会秘密踢走对手队底糖豆（效果终局揭晓）；而对手攻你时，左侧会立刻显示你少了哪些豆！", 14, Color("5a3b96"), CandyTheme.FONT_MEDIUM_PATH)
 	_launch_flash_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_launch_flash_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_mystery_box_vbox.add_child(_launch_flash_label)
@@ -230,7 +230,7 @@ func _build_ui() -> void:
 	var my_hist_v := VBoxContainer.new()
 	my_hist_v.add_theme_constant_override("separation", 6)
 	my_hist_card.add_child(my_hist_v)
-	_my_hist_title = CandyTheme.make_label("我已暗选过的颜色（攻击效果保密）", 13, CandyTheme.COLOR_INK, CandyTheme.FONT_BOLD_PATH)
+	_my_hist_title = CandyTheme.make_label("我已选择过的颜色（攻击效果保密）", 13, CandyTheme.COLOR_INK, CandyTheme.FONT_BOLD_PATH)
 	my_hist_v.add_child(_my_hist_title)
 	var my_scroll := ScrollContainer.new()
 	my_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -355,7 +355,7 @@ func set_portrait_layout(portrait: bool) -> void:
 	_log_row.custom_minimum_size.y = 86.0 if portrait else 114.0
 	_log_row.size_flags_vertical = Control.SIZE_EXPAND_FILL if portrait else Control.SIZE_FILL
 	_log_row.add_theme_constant_override("separation", 6 if portrait else 10)
-	_my_hist_title.text = "我已暗选（保密）" if portrait else "我已暗选过的颜色（攻击效果保密）"
+	_my_hist_title.text = "我已选择（保密）" if portrait else "我已选择过的颜色（攻击效果保密）"
 	_my_hist_title.add_theme_font_size_override("font_size", 12 if portrait else 13)
 	_tl_title.text = "回合记录" if portrait else "对局回合记录（我方出招保密 / 己方受击实时可见）"
 	_tl_title.add_theme_font_size_override("font_size", 12 if portrait else 13)
@@ -439,10 +439,10 @@ func apply_state(snapshot: Dictionary, my_role: String) -> void:
 		_turn_label.text = "第 %d 回合 · 对手暂时掉线，等待重连中…" % turn_num
 		_turn_banner.add_theme_stylebox_override("panel", CandyTheme.make_panel(Color("ffe9e9"), CandyTheme.COLOR_CORAL, 18, 3, 10, 4))
 	elif _can_attack:
-		_turn_label.text = "第 %d 回合 · 轮到你暗选颜色出招！" % turn_num
+		_turn_label.text = "第 %d 回合 · 轮到你选择颜色攻击！" % turn_num
 		_turn_banner.add_theme_stylebox_override("panel", CandyTheme.make_panel(Color("fff6cc"), CandyTheme.COLOR_INK, 18, 3, 10, 4))
 	else:
-		_turn_label.text = "第 %d 回合 · 正在等待 %s 暗选颜色…" % [turn_num, cur_name]
+		_turn_label.text = "第 %d 回合 · 正在等待 %s 选择颜色…" % [turn_num, cur_name]
 		_turn_banner.add_theme_stylebox_override("panel", CandyTheme.make_panel(Color("e8f3ff"), CandyTheme.COLOR_SKY, 18, 3, 10, 4))
 
 	_refresh_turn_timer(true)
@@ -579,11 +579,11 @@ func apply_state(snapshot: Dictionary, my_role: String) -> void:
 				_launch_flash_label.text = "第 %d 回合：%s 发起攻击，但你的糖豆一颗没掉（对手空招）！" % [t_no, actor_name]
 				AudioDirector.play_cue("bean.pop", 1.15)
 		else:
-			_launch_flash_label.text = "第 %d 回合：%s 已向对手盲盒发出暗选！具体战果在胜负揭晓前严格保密！" % [t_no, actor_name]
+			_launch_flash_label.text = "第 %d 回合：%s 已向对手发起攻击！具体战果在胜负揭晓前严格保密！" % [t_no, actor_name]
 			_play_mystery_pulse()
 			AudioDirector.play_cue("battle.launch")
 	elif timeline.is_empty():
-		_launch_flash_label.text = "你暗选的颜色会秘密踢走对手队底糖豆（效果终局揭晓）；而对手攻你时，%s会立刻显示你少了哪些豆！" % ("上方" if _portrait else "左侧")
+		_launch_flash_label.text = "你选择的颜色会秘密踢走对手队底糖豆（效果终局揭晓）；而对手攻你时，%s会立刻显示你少了哪些豆！" % ("上方" if _portrait else "左侧")
 	_last_timeline_count = timeline.size()
 
 	_attack_panel.visible = not is_spectator
@@ -719,7 +719,7 @@ func _refresh_color_buttons() -> void:
 	else:
 		_confirm_btn.disabled = false
 		var cname := str(CandyTheme.BEAN_META[_pending_color].name)
-		_confirm_btn.text = "确认盲攻「%s」！" % cname
+		_confirm_btn.text = "确认攻击「%s」！" % cname
 		CandyTheme.style_button(_confirm_btn, CandyTheme.COLOR_GOLD, CandyTheme.COLOR_INK, 17, 16, 14, 10)
 
 
