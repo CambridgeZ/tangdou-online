@@ -16,6 +16,7 @@
     "build:mp-toutiao": "uni build -p mp-toutiao",
     "build:mp-baidu": "uni build -p mp-baidu",
     "build:mp-qq": "uni build -p mp-qq",
+    "build:android": "npm run build:h5 && npx cap sync android && cd android && ./gradlew assembleDebug",
     "build:all": "npm run build:h5 && npm run build:mp-weixin",
     "type-check": "vue-tsc --noEmit",
     "test": "node --test tests/protocol.test.mjs"
@@ -33,6 +34,9 @@
     "vue": "^3.4.21"
   },
   "devDependencies": {
+    "@capacitor/android": "^4.8.2",
+    "@capacitor/cli": "^4.8.2",
+    "@capacitor/core": "^4.8.2",
     "@dcloudio/types": "^3.4.8",
     "@dcloudio/uni-cli-shared": "3.0.0-5030920261208003",
     "@dcloudio/uni-stacktracey": "3.0.0-5030920261208003",

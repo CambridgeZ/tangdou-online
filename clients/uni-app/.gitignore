@@ -3,3 +3,9 @@ dist/
 .env.local
 .env.production.local
 .DS_Store
+android/local.properties
+android/.gradle/
+android/build/
+android/app/build/
+android/app/src/main/assets/public/
+android/capacitor-cordova-android-plugins/build/

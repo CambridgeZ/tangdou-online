@@ -105,6 +105,11 @@ npm install
   ```bash
   npm run build:mp-weixin
   ```
+- **构建 Android APK 安装包**（需要 JDK 17 + Android SDK；也可直接从 [GitHub Releases](https://github.com/CambridgeZ/tangdou-online/releases) 下载现成 APK）：
+  ```bash
+  npm run build:android
+  ```
+  > 安装 APK 后，可在首页底部点击「服务器」胶囊或右上角「设置」，自由填写任意局域网 IP:端口或域名并点击连通性检测。
 - **类型检查与协议单元测试**：
   ```bash
   npm run type-check

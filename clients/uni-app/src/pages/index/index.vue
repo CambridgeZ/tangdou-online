@@ -95,8 +95,9 @@
       </view>
 
       <view class="home-footer">
-        <text class="footer-link" @click="settingsOpen = true">服务器：{{ shortServerLabel }}</text>
-        <text class="footer-sep">·</text>
+        <view class="server-chip cartoon-pill" @click="settingsOpen = true">
+          <text class="server-chip-text">🌐 服务器：{{ shortServerLabel }}（点此修改 IP / 域名）</text>
+        </view>
         <text class="footer-link" @click="openLegal">用户协议与隐私指引</text>
       </view>
     </view>
@@ -2124,10 +2125,23 @@ function phaseText(p: string): string {
 
 .home-footer {
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 8px;
   padding: 4px 0;
+}
+
+.server-chip {
+  background: #fffdf8;
+  padding: 6px 14px;
+  box-shadow: 0 2px 0 rgba(60, 38, 24, 0.16);
+}
+
+.server-chip-text {
+  font-size: 12px;
+  font-weight: 800;
+  color: #0d4d8f;
 }
 
 .footer-link {

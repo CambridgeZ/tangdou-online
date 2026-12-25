@@ -102,6 +102,11 @@ npm install
   ```bash
   npm run build:mp-weixin
   ```
+- **Build Android APK** (requires JDK 17 + Android SDK; prebuilt APK available in [GitHub Releases](https://github.com/CambridgeZ/tangdou-online/releases)):
+  ```bash
+  npm run build:android
+  ```
+  > Inside the Android app, tap the server pill on the home screen (or **Settings**) to enter any custom LAN IP or domain (`192.168.x.x:8788` / `game.example.com`) and test connectivity.
 - **Type check & unit tests**:
   ```bash
   npm run type-check

@@ -39,14 +39,14 @@
       <view class="divider" />
 
       <view class="setting-col">
-        <text class="row-label">联机服务器地址（WebSocket）</text>
+        <text class="row-label">联机服务器 IP / 域名</text>
         <text class="row-hint">
-          本地调试可填 ws://127.0.0.1:8788/ws 或局域网 IP；微信真机上线请填已备案 wss:// 域名。
+          支持直接输入局域网 IP:端口（如 192.168.1.10:8788）或域名（如 game.example.com），保存时会自动补全 ws:// / wss:// 与 /ws。
         </text>
         <input
           v-model="draftServer"
           class="server-input"
-          placeholder="例如 wss://game.example.com/ws"
+          placeholder="例如 192.168.1.10:8788 或 game.example.com"
         />
         <view class="server-actions">
           <view class="mini-btn btn-sky" @click="testServer">连通性检测</view>

@@ -1,0 +1,10 @@
+{
+  "appId": "com.cambridgez.tangdou",
+  "appName": "移糖豆大作战",
+  "webDir": "dist/build/h5",
+  "bundledWebRuntime": false,
+  "server": {
+    "androidScheme": "http",
+    "cleartext": true
+  }
+}

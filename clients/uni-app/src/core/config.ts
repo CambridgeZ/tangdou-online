@@ -87,8 +87,13 @@ export function getDefaultWsUrl(): string {
   if (envUrl) return envUrl;
   // #ifdef H5
   if (typeof window !== 'undefined' && window.location && window.location.host) {
-    const proto = window.location.protocol === 'https:' ? 'wss' : 'ws';
-    return `${proto}://${window.location.host}/ws`;
+    const isCapacitor =
+      window.location.protocol === 'capacitor:' ||
+      Boolean((window as unknown as { Capacitor?: { isNativePlatform?: () => boolean } }).Capacitor?.isNativePlatform?.());
+    if (!isCapacitor) {
+      const proto = window.location.protocol === 'https:' ? 'wss' : 'ws';
+      return `${proto}://${window.location.host}/ws`;
+    }
   }
   // #endif
   return 'ws://127.0.0.1:8788/ws';
